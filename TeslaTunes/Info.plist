@@ -28,6 +28,8 @@
 	<string>Copyright © 2015 Loci Consulting. All rights reserved.</string>
 	<key>NSMainStoryboardFile</key>
 	<string>Main</string>
+	<key>NSAppleMusicUsageDescription</key>
+	<string>TeslaTunes reads your music library so you can select playlists to copy.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 	<key>NSAppTransportSecurity</key>

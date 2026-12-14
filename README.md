@@ -1,6 +1,20 @@
 # TeslaTunes
 Copy your iTunes or other music library, automatically converting Apple Lossless to Flac, to a destination for use with your Tesla Model S
 
+## Building on macOS
+
+TeslaTunes supports macOS 12 or later on Apple Silicon and Intel. With the full Xcode installation selected and CMake on your `PATH` (`brew install cmake` if needed), run these commands from the repository root:
+
+```sh
+./scripts/build-dependencies.sh
+xcodebuild -project TeslaTunes.xcodeproj -target TeslaTunes -configuration Release CODE_SIGN_IDENTITY=- build
+lipo -archs build/Release/TeslaTunes.app/Contents/MacOS/TeslaTunes
+```
+
+The first command downloads and verifies pinned dependencies under `build/dependencies`. It builds FLAC, TagLib, and LetsMove for both architectures and installs the universal Sparkle framework there. After this step you can also open `TeslaTunes.xcodeproj` and run the `TeslaTunes` scheme. Debug builds target the active Mac; the Release app contains both `arm64` and `x86_64` and needs neither Homebrew nor Rosetta to run. The command above signs for local use; use your distribution signing identity for published releases.
+
+## About TeslaTunes
+
 This is a little Mac OS X utility I wrote for personal use to simplify a reoccurring need to get new music from my home music library into the external drive I use in my Model S. My library is mostly composed of Apple Lossless tracks, but also has a number of other formats as well, chiefly mp3, aac (m4a), and a few wave files.  While it's easy enough to copy the whole library manually, there are a few issues that make that enough of a pain that I wanted something easier - thus this utility was created:
 
 1.  Unfortunately the Model S doesn't (yet) handle the Apple Lossless format - though it does handle FLAC, another lossless audio format which Apple Lossless can be converted to.

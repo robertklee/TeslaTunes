@@ -1,0 +1,51 @@
+name: Universal macOS build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          cmake --version | head -1
+
+      - name: Build universal dependencies
+        run: ./scripts/build-dependencies.sh
+
+      - name: Build TeslaTunes
+        run: xcodebuild -project TeslaTunes.xcodeproj -target TeslaTunes -configuration Release CODE_SIGN_IDENTITY=- build
+
+      - name: Verify the packaged architectures
+        run: |
+          cd build/Release/TeslaTunes.app/Contents
+          for binary in MacOS/TeslaTunes Frameworks/LetsMove.framework/LetsMove Frameworks/Sparkle.framework/Sparkle \
+            Frameworks/Sparkle.framework/Resources/Autoupdate.app/Contents/MacOS/{Autoupdate,fileop}; do
+            lipo "$binary" -verify_arch arm64
+            lipo "$binary" -verify_arch x86_64
+          done
+          codesign --verify --deep --strict ../../TeslaTunes.app
+
+      - name: Package app
+        run: ditto -c -k --sequesterRsrc --keepParent build/Release/TeslaTunes.app TeslaTunes.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TeslaTunes-universal
+          path: TeslaTunes.zip
+          if-no-files-found: error

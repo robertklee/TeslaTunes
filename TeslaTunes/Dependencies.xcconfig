@@ -1,0 +1,4 @@
+DEPS_DIR = $(SRCROOT)/build/dependencies
+FRAMEWORK_SEARCH_PATHS = $(inherited) "$(DEPS_DIR)/Frameworks"
+HEADER_SEARCH_PATHS = $(inherited) "$(DEPS_DIR)/include"
+OTHER_LDFLAGS = $(inherited) "$(DEPS_DIR)/lib/libFLAC++.a" "$(DEPS_DIR)/lib/libFLAC.a" "$(DEPS_DIR)/lib/libtag.a" -lz
