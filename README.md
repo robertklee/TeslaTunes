@@ -1,6 +1,10 @@
 # TeslaTunes
 Copy your iTunes or other music library, automatically converting Apple Lossless to Flac, to a destination for use with your Tesla Model S
 
+## Download
+
+Download `TeslaTunes-universal.zip` from the fork's [GitHub Releases](https://github.com/robertklee/TeslaTunes/releases) page. These builds are ad-hoc signed and not notarized. The in-app update check still points to the upstream project; use the fork's Releases page for new builds.
+
 ## Building on macOS
 
 TeslaTunes supports macOS 12 or later on Apple Silicon and Intel. With the full Xcode installation selected and CMake on your `PATH` (`brew install cmake` if needed), run these commands from the repository root:
@@ -11,7 +15,9 @@ xcodebuild -project TeslaTunes.xcodeproj -target TeslaTunes -configuration Relea
 lipo -archs build/Release/TeslaTunes.app/Contents/MacOS/TeslaTunes
 ```
 
-The first command downloads and verifies pinned dependencies under `build/dependencies`. It builds FLAC, TagLib, and LetsMove for both architectures and installs the universal Sparkle framework there. After this step you can also open `TeslaTunes.xcodeproj` and run the `TeslaTunes` scheme. Debug builds target the active Mac; the Release app contains both `arm64` and `x86_64` and needs neither Homebrew nor Rosetta to run. The command above signs for local use; use your distribution signing identity for published releases.
+The first command downloads and verifies pinned dependencies under `build/dependencies`. It builds FLAC, TagLib, and LetsMove for both architectures and installs the universal Sparkle framework there. After this step you can also open `TeslaTunes.xcodeproj` and run the `TeslaTunes` scheme. Debug builds target the active Mac; the Release app contains both `arm64` and `x86_64` and needs neither Homebrew nor Rosetta to run. Use Developer ID signing and notarization for a Gatekeeper-trusted release.
+
+To publish a build, push a version tag (for example `v1.3.0-preview.1`) on a commit already on the default branch. CI builds and verifies the app before attaching the ZIP to a GitHub Release. Tags with a suffix such as `-preview.1` publish as prereleases.
 
 ## About TeslaTunes
 
